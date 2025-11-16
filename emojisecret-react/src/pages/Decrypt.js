@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:8723/api';
 
 function Decrypt() {
   const [emojis, setEmojis] = useState('');
@@ -69,12 +69,20 @@ function Decrypt() {
         </div>
 
         <div className="form-group">
-          <label htmlFor="secret">
-            Secret Code (Optional) 
-            <span style={{ fontSize: '0.9rem', color: '#666', marginLeft: '0.5rem' }}>
-              Only needed if you used a secret code during encryption
+          <div style={{ display: 'flex', alignItems: 'center', marginBottom: '0.5rem' }}>
+            <label htmlFor="secret" style={{ margin: 0 }}>🔑 Secret Code</label>
+            <span style={{ 
+              fontSize: '0.85rem', 
+              color: '#666', 
+              marginLeft: '0.5rem',
+              backgroundColor: '#f0f0f0',
+              padding: '0.25rem 0.75rem',
+              borderRadius: '1rem',
+              display: 'inline-block'
+            }}>
+              Optional
             </span>
-          </label>
+          </div>
           <input
             id="secret"
             type="password"
@@ -82,7 +90,19 @@ function Decrypt() {
             onChange={(e) => setSecret(e.target.value)}
             placeholder="Enter the secret code if you used one during encryption"
             disabled={loading}
+            style={{
+              borderRadius: '8px',
+              border: '2px solid #ddd',
+              padding: '0.75rem',
+              fontSize: '1rem',
+              width: '100%',
+              boxSizing: 'border-box',
+              transition: 'border-color 0.3s'
+            }}
           />
+          <small style={{ color: '#666', marginTop: '0.5rem', display: 'block' }}>
+            💡 Leave blank if the message was encrypted without a secret code
+          </small>
         </div>
 
         <div style={{ display: 'flex', gap: '1rem' }}>

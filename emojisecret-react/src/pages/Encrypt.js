@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:8723/api';
 
 function Encrypt() {
   const [text, setText] = useState('');
@@ -68,17 +68,39 @@ function Encrypt() {
         </div>
 
         <div className="form-group">
-          <label htmlFor="secret">Secret Code (Optional)</label>
+          <div style={{ display: 'flex', alignItems: 'center', marginBottom: '0.5rem' }}>
+            <label htmlFor="secret" style={{ margin: 0 }}>🔑 Secret Code</label>
+            <span style={{ 
+              fontSize: '0.85rem', 
+              color: '#666', 
+              marginLeft: '0.5rem',
+              backgroundColor: '#f0f0f0',
+              padding: '0.25rem 0.75rem',
+              borderRadius: '1rem',
+              display: 'inline-block'
+            }}>
+              Optional
+            </span>
+          </div>
           <input
             type="password"
             id="secret"
             value={secret}
             onChange={(e) => setSecret(e.target.value)}
-            placeholder="Enter a secret code for extra security... (leave blank to skip)"
+            placeholder="Enter a secret code for extra security (leave blank to skip)"
             disabled={loading}
+            style={{
+              borderRadius: '8px',
+              border: '2px solid #ddd',
+              padding: '0.75rem',
+              fontSize: '1rem',
+              width: '100%',
+              boxSizing: 'border-box',
+              transition: 'border-color 0.3s'
+            }}
           />
           <small style={{ color: '#666', marginTop: '0.5rem', display: 'block' }}>
-            💡 Tip: Only those who have the same secret code can decrypt your message!
+            💡 Only those who have the same secret code can decrypt your message!
           </small>
         </div>
 
